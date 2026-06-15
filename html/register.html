@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="login-box">
+
+        <form id="registroForm">
+
+            <h2>Registro</h2>
+
+            <div class="input-box">
+                <span class="icon">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <input type="text" name="nombre" required>
+                <label>Nombre completo</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+                <input type="email" name="email" required>
+                <label>Correo electrónico</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+                <input type="password" name="password" required>
+                <label>Contraseña</label>
+            </div>
+
+            <div class="input-box">
+                <span class="icon">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+                <input type="password" name="confirmar_password" required>
+                <label>Confirmar contraseña</label>
+            </div>
+
+            <button type="submit">
+                Registrarse
+            </button>
+
+            <div class="register-link">
+                <p>
+                    ¿Ya tienes una cuenta?
+                    <a href="../login.html">Iniciar sesión</a>
+                </p>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+document.getElementById("registroForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.querySelector('input[name="nombre"]').value;
+    const email = document.querySelector('input[name="email"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+    const confirmar = document.querySelector('input[name="confirmar_password"]').value;
+
+    if (password !== confirmar) {
+        alert("Las contraseñas no coinciden");
+        return;
+    }
+
+    const usuario = {
+        nombre: nombre,
+        email: email
+    };
+
+    sessionStorage.setItem(
+        "usuarioLogueado",
+        JSON.stringify(usuario)
+    );
+
+    alert("Registro exitoso");
+
+    window.location.href = "./principal.html";
+
+});
+</script>
+
+</body>
+</html>
